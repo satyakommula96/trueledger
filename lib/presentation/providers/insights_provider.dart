@@ -13,6 +13,7 @@ final insightsProvider = Provider<List<AIInsight>>((ref) {
     trendData: dashboardValues.trendData,
     budgets: dashboardValues.budgets,
     categorySpending: dashboardValues.categorySpending,
+    recentTransactions: dashboardValues.recentTransactions,
     requestedSurface: InsightSurface.main,
   );
 });

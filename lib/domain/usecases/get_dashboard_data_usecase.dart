@@ -2,6 +2,7 @@ import 'package:trueledger/core/error/failure.dart';
 import 'package:trueledger/core/utils/result.dart';
 import 'package:trueledger/domain/models/models.dart';
 import 'package:trueledger/domain/repositories/i_financial_repository.dart';
+import 'package:trueledger/domain/services/pattern_insight_engine.dart';
 import 'usecase_base.dart';
 
 class DashboardData {
@@ -19,6 +20,10 @@ class DashboardData {
   final int activeStreak;
   final int todayTransactionCount;
 
+  /// Individual transactions since [PatternInsightEngine.historyStart], used
+  /// for pattern insights (category trends, spending rhythm).
+  final List<LedgerItem> recentTransactions;
+
   DashboardData({
     required this.summary,
     required this.categorySpending,
@@ -33,6 +38,7 @@ class DashboardData {
     required this.lastWeekSpend,
     required this.activeStreak,
     required this.todayTransactionCount,
+    this.recentTransactions = const [],
   });
 }
 
@@ -44,6 +50,7 @@ class GetDashboardDataUseCase extends UseCase<DashboardData, NoParams> {
   @override
   Future<Result<DashboardData>> call(NoParams params) async {
     try {
+      final recentFuture = _loadRecentTransactions();
       final results = await Future.wait([
         repository.getMonthlySummary(),
         repository.getCategorySpending(),
@@ -96,10 +103,23 @@ class GetDashboardDataUseCase extends UseCase<DashboardData, NoParams> {
         lastWeekSpend: weeklySummary['lastWeek'] ?? 0.0,
         activeStreak: results[8] as int,
         todayTransactionCount: results[9] as int,
+        recentTransactions: await recentFuture,
       ));
     } catch (e) {
       return Failure(
           DatabaseFailure("Failed to load dashboard data: ${e.toString()}"));
+    }
+  }
+
+  /// Pattern insights are optional: if this query fails, the dashboard still
+  /// loads and simply shows no pattern insights.
+  Future<List<LedgerItem>> _loadRecentTransactions() async {
+    try {
+      final now = DateTime.now();
+      return await repository.getTransactionsForRange(
+          PatternInsightEngine.historyStart(now), now);
+    } catch (_) {
+      return const [];
     }
   }
 }

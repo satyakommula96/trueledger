@@ -844,6 +844,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get whatWasThisFor => 'What was this for?';
 
   @override
+  String get quickAddSmartHint => 'e.g. coffee 250 yesterday';
+
+  @override
   String get saveExpense => 'SAVE EXPENSE';
 
   @override

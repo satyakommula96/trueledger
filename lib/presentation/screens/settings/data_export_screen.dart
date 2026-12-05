@@ -54,6 +54,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
         trendData: dashboardData.trendData,
         budgets: dashboardData.budgets,
         categorySpending: dashboardData.categorySpending,
+        recentTransactions: dashboardData.recentTransactions,
         requestedSurface: InsightSurface.details,
         forceRefresh: true,
       );
@@ -323,6 +324,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
           trendData: dashboardData.trendData,
           budgets: dashboardData.budgets,
           categorySpending: dashboardData.categorySpending,
+          recentTransactions: dashboardData.recentTransactions,
           requestedSurface: InsightSurface.details,
           forceRefresh: true,
           ignoreCooldown: true,
