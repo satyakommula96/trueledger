@@ -77,7 +77,24 @@ jobs:
       - run: flutter pub get
 
       - id: version
-        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> $GITHUB_OUTPUT
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "VERSION=$VERSION" >> $GITHUB_OUTPUT
+          # Play requires a strictly increasing versionCode, so derive it from
+          # the tag instead of pubspec's +N (which is not bumped per release):
+          # MAJOR*1,000,000 + MINOR*1,000 + PATCH, e.g. v1.13.19 -> 1013019.
+          # Any "-suffix" or "+N" in the tag is ignored.
+          CORE="${VERSION%%[-+]*}"
+          IFS=. read -r MAJOR MINOR PATCH <<< "$CORE"
+          if ! [[ "$MAJOR" =~ ^[0-9]+$ && "${MINOR:-0}" =~ ^[0-9]+$ && "${PATCH:-0}" =~ ^[0-9]+$ ]]; then
+            echo "::error::Tag $GITHUB_REF_NAME is not vMAJOR.MINOR.PATCH"; exit 1
+          fi
+          if (( 10#${MINOR:-0} > 999 || 10#${PATCH:-0} > 999 )); then
+            echo "::error::MINOR and PATCH must be <= 999 for the versionCode scheme"; exit 1
+          fi
+          BUILD_NUMBER=$(( 10#$MAJOR * 1000000 + 10#${MINOR:-0} * 1000 + 10#${PATCH:-0} ))
+          echo "BUILD_NUMBER=$BUILD_NUMBER" >> $GITHUB_OUTPUT
+          echo "versionName=$VERSION versionCode=$BUILD_NUMBER"
 
       - name: Configure Android Signing
         run: |
@@ -87,8 +104,8 @@ jobs:
           echo "keyAlias=${{ secrets.ANDROID_KEY_ALIAS }}" >> android/key.properties
           echo "storeFile=upload-keystore.jks" >> android/key.properties
 
-      - run: flutter build appbundle --release --build-name=${{ steps.version.outputs.VERSION }}
-      - run: flutter build apk --release --build-name=${{ steps.version.outputs.VERSION }}
+      - run: flutter build appbundle --release --build-name=${{ steps.version.outputs.VERSION }} --build-number=${{ steps.version.outputs.BUILD_NUMBER }}
+      - run: flutter build apk --release --build-name=${{ steps.version.outputs.VERSION }} --build-number=${{ steps.version.outputs.BUILD_NUMBER }}
 
       - uses: actions/upload-artifact@v7
         with:
@@ -232,6 +249,78 @@ jobs:
         with:
           name: ios-ipa
           path: TrueLedger.ipa
+
+# ============================================================
+# GOOGLE PLAY
+# ============================================================
+# Uploads the signed AAB to Google Play. Skipped (not failed) until the
+# PLAY_SERVICE_ACCOUNT_JSON secret is configured; see
+# docs/development/play-store-release.md.
+#
+# Optional repository variables:
+#   PLAY_TRACK           internal (default) | alpha | beta | production
+#   PLAY_RELEASE_STATUS  completed (default) | draft | inProgress
+#                        Use "draft" while the app itself is still a draft
+#                        in Play Console; Play rejects other statuses then.
+#   PLAY_USER_FRACTION   staged rollout fraction for inProgress, e.g. 0.1
+  publish-play-store:
+    name: Google Play
+    needs: build-android
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Pre-release tags (v1.2.3-beta) never go to Play.
+    if: ${{ !contains(github.ref_name, '-') }}
+    env:
+      PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+
+    steps:
+      - name: Check Play credentials
+        id: creds
+        run: |
+          if [ -z "$PLAY_SERVICE_ACCOUNT_JSON" ]; then
+            echo "::notice::PLAY_SERVICE_ACCOUNT_JSON is not set; skipping Google Play upload."
+            echo "enabled=false" >> $GITHUB_OUTPUT
+          else
+            echo "enabled=true" >> $GITHUB_OUTPUT
+          fi
+
+      - uses: actions/checkout@v6
+        if: steps.creds.outputs.enabled == 'true'
+        with:
+          fetch-depth: 0
+
+      - uses: actions/download-artifact@v8
+        if: steps.creds.outputs.enabled == 'true'
+        with:
+          name: android-aab
+          path: dist
+
+      - name: Write release notes
+        if: steps.creds.outputs.enabled == 'true'
+        run: |
+          # Commit subjects since the previous tag, capped at Play's 500 chars.
+          PREV=$(git describe --tags --abbrev=0 "${GITHUB_REF_NAME}^" 2>/dev/null || true)
+          RANGE=${PREV:+$PREV..}$GITHUB_REF_NAME
+          mkdir -p whatsnew
+          git log --no-merges --pretty='• %s' "$RANGE" \
+            | grep -viE '^• (build\(deps\)|chore|ci|test)' \
+            | head -c 500 > whatsnew/whatsnew-en-US || true
+          if [ ! -s whatsnew/whatsnew-en-US ]; then
+            echo "Bug fixes and improvements." > whatsnew/whatsnew-en-US
+          fi
+          cat whatsnew/whatsnew-en-US
+
+      - uses: r0adkll/upload-google-play@v1
+        if: steps.creds.outputs.enabled == 'true'
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: com.satyakommula.TrueLedger
+          releaseFiles: dist/app-release.aab
+          releaseName: ${{ github.ref_name }}
+          track: ${{ vars.PLAY_TRACK || 'internal' }}
+          status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
+          userFraction: ${{ vars.PLAY_USER_FRACTION }}
+          whatsNewDirectory: whatsnew
 
 # ============================================================
 # RELEASE
