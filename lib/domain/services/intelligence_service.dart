@@ -7,6 +7,7 @@ import 'package:trueledger/core/utils/currency_formatter.dart';
 export 'package:trueledger/domain/models/models.dart'
     show AIInsight, InsightType, InsightPriority, InsightGroup, InsightSurface;
 import 'package:trueledger/core/providers/shared_prefs_provider.dart';
+import 'package:trueledger/domain/services/pattern_insight_engine.dart';
 
 final intelligenceServiceProvider = Provider<IntelligenceService>((ref) {
   return IntelligenceService(ref.watch(sharedPreferencesProvider));
@@ -107,6 +108,7 @@ class IntelligenceService {
     required List<FinancialTrend> trendData,
     required List<Budget> budgets,
     required List<CategorySpending> categorySpending,
+    List<LedgerItem> recentTransactions = const [],
     InsightSurface requestedSurface = InsightSurface.main,
     bool forceRefresh = false,
     bool ignoreCooldown = false,
@@ -389,6 +391,11 @@ class IntelligenceService {
         cooldown: const Duration(days: 21), // Patterns: 21 days
       ));
     }
+
+    // 8. Pattern insights (category trends, weekend/payday rhythm) derived
+    // from individual transactions rather than monthly aggregates.
+    allPotentialInsights
+        .addAll(const PatternInsightEngine().analyze(recentTransactions, now));
 
     // If ignoreCooldown is true (for exports), return all potential insights
     if (ignoreCooldown) {

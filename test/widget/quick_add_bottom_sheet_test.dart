@@ -297,6 +297,76 @@ void main() {
           firstOfMonth.toIso8601String().substring(0, 10));
     });
   });
+
+  group('QuickAddBottomSheet natural-language note', () {
+    setUp(() {
+      when(() => mockRepository.getRecommendedCategory(any()))
+          .thenAnswer((_) async => null);
+      when(() => mockUseCase.call(any())).thenAnswer((_) async =>
+          Success(AddTransactionResult(cancelDailyReminder: false)));
+    });
+
+    Finder noteField() => find.byType(TextField).at(1);
+
+    testWidgets('shows a syntax hint while the note is empty', (tester) async {
+      await tester.pumpWidget(createWidgetUnderTest());
+      await tester.pumpAndSettle();
+      expect(find.byKey(const Key('quick_add_smart_hint')), findsOneWidget);
+    });
+
+    testWidgets('fills amount, category, date and payment from text',
+        (tester) async {
+      await tester.pumpWidget(createWidgetUnderTest());
+      await tester.pumpAndSettle();
+
+      await tester.enterText(noteField(), 'uber 340 yesterday via upi');
+      await tester.pumpAndSettle();
+
+      expect(_amountController(tester).text, '340');
+      expect(find.byKey(const Key('quick_add_parsed_summary')), findsOneWidget);
+      expect(find.byKey(const Key('quick_add_smart_hint')), findsNothing);
+
+      await tester.ensureVisible(find.text('SAVE EXPENSE'));
+      await tester.tap(find.text('SAVE EXPENSE'));
+      await tester.pumpAndSettle();
+
+      final params = verify(() => mockUseCase.call(captureAny()))
+          .captured
+          .single as AddTransactionParams;
+      final yesterday = DateTime.now().subtract(const Duration(days: 1));
+
+      expect(params.amount, 340);
+      expect(params.category, 'Transport');
+      expect(params.note, 'Uber');
+      expect(params.paymentMethod, 'UPI');
+      expect(DateTime.parse(params.date).day, yesterday.day);
+    });
+
+    testWidgets('never overwrites an amount typed by hand', (tester) async {
+      await tester.pumpWidget(createWidgetUnderTest());
+      await tester.pumpAndSettle();
+
+      await tester.enterText(find.byType(TextField).first, '999');
+      await tester.enterText(noteField(), 'coffee 250');
+      await tester.pumpAndSettle();
+
+      expect(_amountController(tester).text, '999');
+    });
+
+    testWidgets('clears an amount it filled when the number is deleted',
+        (tester) async {
+      await tester.pumpWidget(createWidgetUnderTest());
+      await tester.pumpAndSettle();
+
+      await tester.enterText(noteField(), 'coffee 250');
+      await tester.pumpAndSettle();
+      expect(_amountController(tester).text, '250');
+
+      await tester.enterText(noteField(), 'coffee');
+      await tester.pumpAndSettle();
+      expect(_amountController(tester).text, isEmpty);
+    });
+  });
 }
 
 TextEditingController _amountController(WidgetTester tester) {

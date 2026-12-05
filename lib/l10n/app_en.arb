@@ -438,6 +438,7 @@
   "quickAdd": "QUICK ADD",
   "change": "CHANGE",
   "whatWasThisFor": "What was this for?",
+  "quickAddSmartHint": "e.g. coffee 250 yesterday",
   "saveExpense": "SAVE EXPENSE",
   "presetsLabel": "PRESETS",
   "paymentMethodLabel": "PAYMENT METHOD",

@@ -848,6 +848,9 @@ class AppLocalizationsTe extends AppLocalizations {
   String get whatWasThisFor => 'ఇది దేనికోసం?';
 
   @override
+  String get quickAddSmartHint => 'ఉదా: coffee 250 yesterday';
+
+  @override
   String get saveExpense => 'ఖర్చును సేవ్ చేయి';
 
   @override

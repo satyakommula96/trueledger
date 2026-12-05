@@ -1583,6 +1583,12 @@ abstract class AppLocalizations {
   /// **'What was this for?'**
   String get whatWasThisFor;
 
+  /// No description provided for @quickAddSmartHint.
+  ///
+  /// In en, this message translates to:
+  /// **'e.g. coffee 250 yesterday'**
+  String get quickAddSmartHint;
+
   /// No description provided for @saveExpense.
   ///
   /// In en, this message translates to:

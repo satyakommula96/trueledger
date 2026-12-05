@@ -17,6 +17,7 @@ import 'package:trueledger/presentation/providers/dashboard_provider.dart';
 import 'package:trueledger/core/utils/currency_formatter.dart';
 import 'package:trueledger/l10n/app_localizations.dart';
 import 'package:trueledger/presentation/components/apple_style.dart';
+import 'package:trueledger/domain/logic/quick_entry_parser.dart';
 
 class QuickAddBottomSheet extends ConsumerStatefulWidget {
   const QuickAddBottomSheet({super.key});
@@ -48,6 +49,15 @@ class _QuickAddBottomSheetState extends ConsumerState<QuickAddBottomSheet> {
   final GlobalKey _categoryKey = GlobalKey();
   final GlobalKey _paymentKey = GlobalKey();
   bool _isInitialized = false;
+
+  /// What the free-text note was understood as (null if nothing structured).
+  ParsedQuickEntry? _parsed;
+
+  /// Whether the amount/date currently shown came from the note text, so they
+  /// can be updated or cleared as the user keeps typing without ever
+  /// overwriting a value the user entered by hand.
+  bool _amountFromText = false;
+  bool _dateFromText = false;
 
   @override
   void initState() {
@@ -132,16 +142,77 @@ class _QuickAddBottomSheetState extends ConsumerState<QuickAddBottomSheet> {
   }
 
   Future<void> _onNoteChanged(String value) async {
-    if (value.length < 3) return;
+    final categories = ref
+            .read(categoriesProvider('Variable'))
+            .asData
+            ?.value
+            .map((c) => c.name)
+            .toList() ??
+        const <String>[];
+    final parsed = QuickEntryParser.parse(
+      value,
+      now: DateTime.now(),
+      categories: categories,
+      paymentMethods: _paymentMethods,
+    );
+
+    setState(() {
+      _parsed = parsed.hasStructuredData ? parsed : null;
+
+      if (parsed.amount != null &&
+          (_amountController.text.isEmpty || _amountFromText)) {
+        _amountController.text = _formatParsedAmount(parsed.amount!);
+        _amountFromText = true;
+      } else if (parsed.amount == null && _amountFromText) {
+        _amountController.clear();
+        _amountFromText = false;
+      }
+
+      if (parsed.date != null) {
+        _selectedDate = parsed.date!;
+        _dateFromText = true;
+      } else if (_dateFromText) {
+        _selectedDate = DateTime.now();
+        _dateFromText = false;
+      }
+
+      if (parsed.category != null) _selectedCategory = parsed.category!;
+      if (parsed.paymentMethod != null) _paymentMethod = parsed.paymentMethod;
+    });
+
+    // The user's own history beats generic keywords: if a past note like this
+    // was filed under a category, prefer that.
+    final query = parsed.description.isNotEmpty ? parsed.description : value;
+    if (query.length < 3) return;
 
     final recommended = await ref
         .read(financialRepositoryProvider)
-        .getRecommendedCategory(value);
+        .getRecommendedCategory(query);
     if (recommended != null && mounted) {
       setState(() {
         _selectedCategory = recommended;
       });
     }
+  }
+
+  static String _formatParsedAmount(double v) =>
+      v == v.roundToDouble() ? v.toStringAsFixed(0) : v.toString();
+
+  String _noteForSave(AppLocalizations l10n) {
+    final description = _parsed?.description ?? '';
+    if (description.isNotEmpty) return description;
+    // Text that was only an amount/date ("250 yesterday") has no description.
+    if (_noteController.text.trim().isEmpty || _parsed != null) {
+      return l10n.quickAddNote;
+    }
+    return _noteController.text;
+  }
+
+  void _pickDate(DateTime date) {
+    setState(() {
+      _selectedDate = date;
+      _dateFromText = false;
+    });
   }
 
   Future<void> _handleSave() async {
@@ -159,9 +230,7 @@ class _QuickAddBottomSheetState extends ConsumerState<QuickAddBottomSheet> {
             type: 'Variable',
             amount: amount,
             category: _selectedCategory,
-            note: _noteController.text.isEmpty
-                ? l10n.quickAddNote
-                : _noteController.text,
+            note: _noteForSave(l10n),
             date: _selectedDate.toIso8601String(),
             paymentMethod: _paymentMethod,
           ),
@@ -325,6 +394,7 @@ class _QuickAddBottomSheetState extends ConsumerState<QuickAddBottomSheet> {
               TextField(
                 controller: _amountController,
                 focusNode: _focusNode,
+                onChanged: (_) => _amountFromText = false,
                 keyboardType:
                     const TextInputType.numberWithOptions(decimal: true),
                 textAlign: TextAlign.center,
@@ -354,6 +424,7 @@ class _QuickAddBottomSheetState extends ConsumerState<QuickAddBottomSheet> {
                 ),
                 onChanged: _onNoteChanged,
               ),
+              _buildParsedSummary(context, semantic, l10n),
               const SizedBox(height: 12),
               _buildShortcutSuggestion(context, semantic),
               const SizedBox(height: 24),
@@ -574,6 +645,55 @@ class _QuickAddBottomSheetState extends ConsumerState<QuickAddBottomSheet> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  /// One line under the note showing what the free text was understood as,
+  /// or a hint about the syntax while the note is empty.
+  Widget _buildParsedSummary(
+      BuildContext context, AppColors semantic, AppLocalizations l10n) {
+    final parsed = _parsed;
+    if (parsed == null) {
+      if (_noteController.text.isNotEmpty) return const SizedBox.shrink();
+      return Text(
+        l10n.quickAddSmartHint,
+        key: const Key('quick_add_smart_hint'),
+        textAlign: TextAlign.center,
+        style: TextStyle(
+          fontSize: 12,
+          color: semantic.secondaryText.withValues(alpha: 0.8),
+        ),
+      );
+    }
+
+    final parts = <String>[
+      if (parsed.amount != null) CurrencyFormatter.format(parsed.amount!),
+      if (parsed.category != null) parsed.category!,
+      if (parsed.date != null) DateFormat('EEE, d MMM').format(parsed.date!),
+      if (parsed.paymentMethod != null) parsed.paymentMethod!,
+    ];
+
+    return Semantics(
+      liveRegion: true,
+      child: Row(
+        key: const Key('quick_add_parsed_summary'),
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.auto_awesome_rounded, size: 14, color: semantic.primary),
+          const SizedBox(width: 6),
+          Flexible(
+            child: Text(
+              parts.join('  ·  '),
+              overflow: TextOverflow.ellipsis,
+              style: TextStyle(
+                fontSize: 13,
+                fontWeight: FontWeight.w600,
+                color: semantic.primary,
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }
@@ -944,13 +1064,13 @@ class _QuickAddBottomSheetState extends ConsumerState<QuickAddBottomSheet> {
             _buildDateChip(
               label: l10n.today,
               isSelected: isToday,
-              onTap: () => setState(() => _selectedDate = DateTime.now()),
+              onTap: () => _pickDate(DateTime.now()),
             ),
             _buildDateChip(
               label: l10n.yesterdayLabel,
               isSelected: isYesterday,
-              onTap: () => setState(() => _selectedDate =
-                  DateTime.now().subtract(const Duration(days: 1))),
+              onTap: () =>
+                  _pickDate(DateTime.now().subtract(const Duration(days: 1))),
             ),
             _buildDateChip(
               label: isOther
@@ -965,7 +1085,7 @@ class _QuickAddBottomSheetState extends ConsumerState<QuickAddBottomSheet> {
                   lastDate: DateTime.now(),
                 );
                 if (picked != null) {
-                  setState(() => _selectedDate = picked);
+                  _pickDate(picked);
                 }
               },
               icon: Icons.calendar_month_rounded,
