@@ -137,6 +137,14 @@ jobs:
 
       - run: flutter pub get
 
+      # Without KVM the emulator falls back to "-accel off" and never boots
+      # within the timeout on GitHub's Ubuntu runners.
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
       - uses: reactivecircus/android-emulator-runner@v2
         with:
           api-level: 29
@@ -171,15 +179,18 @@ jobs:
           set -euo pipefail
 
           SIM_NAME="FlutterTester"
-          # Use the newest iPhone simulator type the runner's Xcode ships,
-          # rather than a hard-coded model that disappears on image updates.
-          DEVICE_TYPE=$(xcrun simctl list devicetypes | grep -E '^iPhone [0-9]+ \(' | tail -n 1 | sed -E 's/ \(.*//')
-          echo "Using simulator type: $DEVICE_TYPE"
+          # Pick the newest installed iOS runtime and the newest iPhone it
+          # supports, instead of hard-coding a model that disappears on
+          # runner image updates.
+          RUNTIME_JSON=$(xcrun simctl list runtimes available -j | jq '[.runtimes[] | select(.platform == "iOS")] | sort_by(.version | split(".") | map(tonumber)) | last')
+          RUNTIME=$(echo "$RUNTIME_JSON" | jq -r '.identifier')
+          DEVICE_TYPE=$(echo "$RUNTIME_JSON" | jq -r '[.supportedDeviceTypes[] | select(.productFamily == "iPhone")] | last | .identifier')
+          echo "Using runtime: $RUNTIME, device type: $DEVICE_TYPE"
 
           UDID=$(xcrun simctl list devices | grep "$SIM_NAME" | head -n 1 | awk -F '[()]' '{print $2}' || true)
 
           if [ -z "$UDID" ]; then
-            UDID=$(xcrun simctl create "$SIM_NAME" "$DEVICE_TYPE")
+            UDID=$(xcrun simctl create "$SIM_NAME" "$DEVICE_TYPE" "$RUNTIME")
           else
             xcrun simctl shutdown "$UDID" || true
             xcrun simctl erase "$UDID" || true
