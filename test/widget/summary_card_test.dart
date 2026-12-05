@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trueledger/presentation/screens/dashboard/dashboard_components/summary_card.dart';
 import 'package:trueledger/core/theme/theme.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:mocktail/mocktail.dart';
@@ -12,7 +12,10 @@ import 'package:trueledger/presentation/screens/net_worth/net_worth_tracking_scr
 import 'package:trueledger/presentation/screens/net_worth/net_worth_details.dart';
 import 'package:trueledger/core/constants/widget_keys.dart';
 import 'package:trueledger/core/utils/currency_formatter.dart';
-import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:cupertino_ui/cupertino_ui.dart'
+    show GlobalCupertinoLocalizations;
+import 'package:flutter_localizations/flutter_localizations.dart'
+    show GlobalWidgetsLocalizations;
 import 'package:trueledger/l10n/app_localizations.dart';
 import '../helpers/currency_test_helpers.dart';
 

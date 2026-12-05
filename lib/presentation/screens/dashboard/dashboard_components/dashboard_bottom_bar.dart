@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
-import 'package:flutter/cupertino.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:cupertino_ui/cupertino_ui.dart';
 import 'dart:ui';
 import 'package:trueledger/core/theme/theme.dart';
 import 'package:trueledger/presentation/screens/cards/credit_cards.dart';

@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:trueledger/core/theme/theme.dart';
 import 'package:trueledger/domain/models/models.dart';
@@ -141,8 +141,9 @@ class _ManageCategoriesScreenState
                           child: _buildCategoryItem(cat, index, semantic),
                         );
                       },
-                      onReorder: (oldIndex, newIndex) async {
-                        if (newIndex > oldIndex) newIndex--;
+                      // onReorderItem already adjusts newIndex for the
+                      // removed item, so no manual decrement is needed.
+                      onReorderItem: (oldIndex, newIndex) async {
                         final updatedList =
                             List<TransactionCategory>.from(categories);
                         final item = updatedList.removeAt(oldIndex);
