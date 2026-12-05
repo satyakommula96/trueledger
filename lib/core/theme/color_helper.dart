@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:trueledger/core/utils/hash_utils.dart';
 
 class ColorHelper {
