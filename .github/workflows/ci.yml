@@ -151,7 +151,7 @@ jobs:
   integration-ios:
     name: Integration (iOS)
     needs: test
-    runs-on: macos-14
+    runs-on: macos-latest  # macos-14 runners were retired
     timeout-minutes: 60
 
     steps:
@@ -171,7 +171,10 @@ jobs:
           set -euo pipefail
 
           SIM_NAME="FlutterTester"
-          DEVICE_TYPE="iPhone 15"
+          # Use the newest iPhone simulator type the runner's Xcode ships,
+          # rather than a hard-coded model that disappears on image updates.
+          DEVICE_TYPE=$(xcrun simctl list devicetypes | grep -E '^iPhone [0-9]+ \(' | tail -n 1 | sed -E 's/ \(.*//')
+          echo "Using simulator type: $DEVICE_TYPE"
 
           UDID=$(xcrun simctl list devices | grep "$SIM_NAME" | head -n 1 | awk -F '[()]' '{print $2}' || true)
 
@@ -196,7 +199,7 @@ jobs:
   integration-macos:
     name: Integration (macOS)
     needs: test
-    runs-on: macos-14
+    runs-on: macos-latest  # macos-14 runners were retired
     timeout-minutes: 30
 
     steps:
