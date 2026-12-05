@@ -101,7 +101,6 @@ class Dashboard extends ConsumerWidget {
             builder: (context, currency, _) {
               return Scaffold(
                 extendBody: false,
-                backgroundColor: semantic.surfaceCombined,
                 floatingActionButton: Padding(
                   padding: const EdgeInsets.only(bottom: 90),
                   child: FloatingActionButton(

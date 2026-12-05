@@ -29,7 +29,6 @@ class WeeklyReflectionScreen extends ConsumerWidget {
     final dataAsync = ref.watch(weeklyReflectionProvider);
 
     return Scaffold(
-      backgroundColor: semantic.surfaceCombined,
       extendBodyBehindAppBar: true,
       appBar: AppBar(
         leading: Padding(
@@ -264,9 +263,9 @@ class _ReflectionCard extends StatelessWidget {
       width: double.infinity,
       padding: const EdgeInsets.all(28),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

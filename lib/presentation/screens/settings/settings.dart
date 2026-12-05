@@ -221,7 +221,7 @@ class SettingsScreen extends ConsumerWidget {
           decoration: BoxDecoration(
             color: semantic.surfaceCombined,
             borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-            border: Border.all(color: semantic.divider, width: 1.5),
+            border: Border.all(color: semantic.cardBorder),
           ),
           child: Column(
             children: [

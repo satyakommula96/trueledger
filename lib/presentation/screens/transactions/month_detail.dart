@@ -198,9 +198,9 @@ class _MonthDetailScreenState extends ConsumerState<MonthDetailScreen> {
       padding: const EdgeInsets.all(28),
       margin: const EdgeInsets.symmetric(horizontal: 24, vertical: 12),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
         boxShadow: [
           BoxShadow(
             color: displayColor.withValues(alpha: 0.05),
@@ -311,9 +311,9 @@ class _MonthDetailScreenState extends ConsumerState<MonthDetailScreen> {
                 },
                 child: Container(
                   decoration: BoxDecoration(
-                    color: semantic.surfaceCombined.withValues(alpha: 0.5),
+                    color: semantic.surfaceCombined,
                     borderRadius: BorderRadius.circular(24),
-                    border: Border.all(color: semantic.divider, width: 1.5),
+                    border: Border.all(color: semantic.cardBorder),
                   ),
                   padding: const EdgeInsets.all(18),
                   child: Row(

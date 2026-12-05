@@ -1,6 +1,35 @@
 import 'package:material_ui/material_ui.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 
+/// Spacing scale (4pt grid). Prefer these over ad-hoc numbers so screens
+/// share one rhythm.
+abstract final class AppSpacing {
+  static const double xxs = 4;
+  static const double xs = 8;
+  static const double sm = 12;
+  static const double md = 16;
+  static const double lg = 20;
+  static const double xl = 24;
+  static const double xxl = 32;
+
+  /// Horizontal page inset on phones.
+  static const double page = 20;
+
+  /// Gap between dashboard sections.
+  static const double section = 28;
+}
+
+/// Corner radii. Cards are 24; things nested inside a card step down so
+/// inner corners stay concentric.
+abstract final class AppRadius {
+  static const double xs = 8;
+  static const double sm = 12;
+  static const double md = 16;
+  static const double card = 24;
+  static const double hero = 28;
+  static const double pill = 999;
+}
+
 class AppTheme {
   // Apple-Inspired "Financial Clarity" Design System
   static AppColors darkColors = AppColors(
@@ -15,6 +44,7 @@ class AppTheme {
     text: const Color(0xFFFFFFFF), // Label
     success: const Color(0xFF30D158),
     primary: const Color(0xFF0A84FF), // System Blue (Dark)
+    cardBorder: const Color(0x14FFFFFF), // white @ 8%
   );
 
   static AppColors lightColors = AppColors(
@@ -23,12 +53,15 @@ class AppTheme {
     overspent: const Color(0xFFFF3B30), // System Red (Light)
     warning: const Color(0xFFFF9500), // System Orange (Light)
     divider: const Color(0xFFC6C6C8), // System Gray 4 (Light)
-    secondaryText: const Color(0xFF8E8E93), // System Gray
+    // System Gray (#8E8E93) is only ~3.2:1 on the grouped background; this
+    // darker gray clears WCAG AA (4.5:1) for body-size secondary text.
+    secondaryText: const Color(0xFF6C6C70),
     surfaceCombined: const Color(0xFFFFFFFF), // Secondary Background
     shimmer: Colors.black12,
     text: const Color(0xFF000000), // Label
     success: const Color(0xFF34C759),
     primary: const Color(0xFF007AFF), // System Blue (Light)
+    cardBorder: const Color(0x0F000000), // black @ 6%
   );
 
   static ThemeData get darkTheme => ThemeData(
@@ -153,6 +186,9 @@ class AppColors extends ThemeExtension<AppColors> {
   final Color success;
   final Color primary;
 
+  /// Hairline outline for cards sitting on the grouped background.
+  final Color cardBorder;
+
   AppColors({
     required this.income,
     required this.expense,
@@ -165,6 +201,7 @@ class AppColors extends ThemeExtension<AppColors> {
     required this.text,
     required this.success,
     required this.primary,
+    required this.cardBorder,
   });
 
   @override
@@ -180,6 +217,7 @@ class AppColors extends ThemeExtension<AppColors> {
     Color? text,
     Color? success,
     Color? primary,
+    Color? cardBorder,
   }) {
     return AppColors(
       income: income ?? this.income,
@@ -193,6 +231,7 @@ class AppColors extends ThemeExtension<AppColors> {
       text: text ?? this.text,
       success: success ?? this.success,
       primary: primary ?? this.primary,
+      cardBorder: cardBorder ?? this.cardBorder,
     );
   }
 
@@ -211,6 +250,7 @@ class AppColors extends ThemeExtension<AppColors> {
       text: Color.lerp(text, other.text, t)!,
       success: Color.lerp(success, other.success, t)!,
       primary: Color.lerp(primary, other.primary, t)!,
+      cardBorder: Color.lerp(cardBorder, other.cardBorder, t)!,
     );
   }
 }

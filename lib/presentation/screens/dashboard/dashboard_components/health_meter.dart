@@ -49,9 +49,9 @@ class _HealthMeterState extends State<HealthMeter> {
       child: Container(
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: widget.semantic.surfaceCombined.withValues(alpha: 0.5),
+          color: widget.semantic.surfaceCombined,
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: widget.semantic.divider, width: 1.5),
+          border: Border.all(color: widget.semantic.cardBorder),
         ),
         child: Row(
           children: [

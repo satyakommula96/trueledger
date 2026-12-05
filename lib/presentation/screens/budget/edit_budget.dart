@@ -34,7 +34,6 @@ class _EditBudgetScreenState extends ConsumerState<EditBudgetScreen> {
     final semantic = Theme.of(context).extension<AppColors>()!;
 
     return Scaffold(
-      backgroundColor: semantic.surfaceCombined,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         title: Row(

@@ -53,13 +53,20 @@ class DashboardHeader extends ConsumerWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    getGreeting(),
-                    style: TextStyle(
-                      fontSize: 34,
-                      fontWeight: FontWeight.w700,
-                      color: semantic.text,
-                      letterSpacing: -1.0,
+                  // One line, shrinking for long greetings / locales rather
+                  // than wrapping beside the header actions.
+                  FittedBox(
+                    fit: BoxFit.scaleDown,
+                    alignment: Alignment.centerLeft,
+                    child: Text(
+                      getGreeting(),
+                      maxLines: 1,
+                      style: TextStyle(
+                        fontSize: 32,
+                        fontWeight: FontWeight.w700,
+                        color: semantic.text,
+                        letterSpacing: -0.8,
+                      ),
                     ),
                   )
                       .animate()
@@ -115,9 +122,6 @@ class DashboardHeader extends ConsumerWidget {
                     decoration: BoxDecoration(
                       color: semantic.primary.withValues(alpha: 0.1),
                       shape: BoxShape.circle,
-                      border: Border.all(
-                          color: semantic.primary.withValues(alpha: 0.2),
-                          width: 1.5),
                     ),
                     child: Center(
                       child: Text(
@@ -151,21 +155,23 @@ class DashboardHeader extends ConsumerWidget {
       color: Colors.transparent,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(12),
+        customBorder: const CircleBorder(),
         child: Container(
-          padding: const EdgeInsets.all(10),
+          width: 44,
+          height: 44,
+          alignment: Alignment.center,
           decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: semantic.divider, width: 1.5),
-            color: semantic.surfaceCombined.withValues(alpha: 0.3),
+            shape: BoxShape.circle,
+            border: Border.all(color: semantic.cardBorder),
+            color: semantic.surfaceCombined,
           ),
           child: badgeCount > 0
               ? Badge(
                   label: Text('$badgeCount'),
                   backgroundColor: semantic.overspent,
-                  child: Icon(icon, size: 22, color: color ?? semantic.text),
+                  child: Icon(icon, size: 20, color: color ?? semantic.text),
                 )
-              : Icon(icon, size: 22, color: color ?? semantic.text),
+              : Icon(icon, size: 20, color: color ?? semantic.text),
         ),
       ),
     );

@@ -1195,7 +1195,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
       decoration: BoxDecoration(
         color: semantic.surfaceCombined.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Material(
         color: Colors.transparent,
@@ -1257,7 +1257,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
       decoration: BoxDecoration(
         color: semantic.surfaceCombined.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Material(
         color: Colors.transparent,
@@ -1337,7 +1337,7 @@ class _DataExportScreenState extends ConsumerState<DataExportScreen> {
         decoration: BoxDecoration(
             color: semantic.surfaceCombined.withValues(alpha: 0.3),
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: semantic.divider, width: 1.5)),
+            border: Border.all(color: semantic.cardBorder)),
         child: Row(
           children: [
             Container(

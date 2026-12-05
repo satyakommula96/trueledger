@@ -26,7 +26,6 @@ class _AddBudgetScreenState extends ConsumerState<AddBudgetScreen> {
     final semantic = Theme.of(context).extension<AppColors>()!;
 
     return Scaffold(
-      backgroundColor: semantic.surfaceCombined,
       appBar: AppBar(
         title: const Text("NEW BUDGET"),
         backgroundColor: Colors.transparent,
@@ -58,7 +57,7 @@ class _AddBudgetScreenState extends ConsumerState<AddBudgetScreen> {
                   decoration: InputDecoration(
                     hintText: "e.g. DINING",
                     filled: true,
-                    fillColor: semantic.surfaceCombined.withValues(alpha: 0.5),
+                    fillColor: semantic.surfaceCombined,
                     border: OutlineInputBorder(
                       borderRadius: BorderRadius.circular(20),
                       borderSide: BorderSide(color: semantic.divider),
