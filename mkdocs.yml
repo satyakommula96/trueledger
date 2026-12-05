@@ -93,6 +93,7 @@ nav:
       - Testing Guide: development/testing.md
       - Design Patterns: development/design-patterns.md
       - Code Style: development/code-style.md
+      - Publishing to Google Play: development/play-store-release.md
   - Features:
       - Dashboard: features/dashboard.md
       - Transactions: features/transactions.md
