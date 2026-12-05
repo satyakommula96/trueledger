@@ -23,8 +23,14 @@ void main() {
     });
 
     test('formats day numbers like "5th"', () {
-      final result = DateHelper.formatDue('5th');
-      expect(result, contains('05'));
+      // Pick a day that is neither today nor tomorrow, otherwise formatDue
+      // returns "DUE TODAY"/"DUE TOMORROW" instead of a date.
+      final now = DateTime.now();
+      final tomorrow = now.add(const Duration(days: 1));
+      final day =
+          [5, 15, 25].firstWhere((d) => d != now.day && d != tomorrow.day);
+      final result = DateHelper.formatDue('${day}th');
+      expect(result, contains(day.toString().padLeft(2, '0')));
     });
 
     test('formats full dates like "23 Jan 2026"', () {

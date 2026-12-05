@@ -96,57 +96,60 @@ class QuickAddActions extends StatelessWidget {
       builder: (context) => AppleGlassCard(
         borderRadius: 32,
         padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: semantic.secondaryText.withValues(alpha: 0.3),
-                borderRadius: BorderRadius.circular(2),
+        // Transparent Material so the ListTiles' ink splashes paint above
+        // the card's background instead of being hidden behind it.
+        child: Material(
+          type: MaterialType.transparency,
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Container(
+                width: 40,
+                height: 4,
+                decoration: BoxDecoration(
+                  color: semantic.secondaryText.withValues(alpha: 0.3),
+                  borderRadius: BorderRadius.circular(2),
+                ),
               ),
-              child: Icon(CupertinoIcons.chevron_right,
-                  size: 14, color: semantic.secondaryText),
-            ),
-            const SizedBox(height: 24),
-            Text(
-              "ADD LIABILITY",
-              style: TextStyle(
-                fontWeight: FontWeight.w900,
-                letterSpacing: 1,
-                color: semantic.text,
+              const SizedBox(height: 24),
+              Text(
+                "ADD LIABILITY",
+                style: TextStyle(
+                  fontWeight: FontWeight.w900,
+                  letterSpacing: 1,
+                  color: semantic.text,
+                ),
               ),
-            ),
-            const SizedBox(height: 24),
-            ListTile(
-              leading:
-                  Icon(CupertinoIcons.creditcard_fill, color: semantic.warning),
-              title: Text("Credit Card",
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold, color: semantic.text)),
-              subtitle: Text("Add a new card with balance",
-                  style: TextStyle(color: semantic.secondaryText)),
-              onTap: () {
-                Navigator.pop(context);
-                _navigate(context, const AddCreditCardScreen());
-              },
-            ),
-            ListTile(
-              leading:
-                  Icon(CupertinoIcons.person_2_fill, color: semantic.warning),
-              title: Text("Bank/Personal Loan",
-                  style: TextStyle(
-                      fontWeight: FontWeight.bold, color: semantic.text)),
-              subtitle: Text("Add a new loan or borrowing",
-                  style: TextStyle(color: semantic.secondaryText)),
-              onTap: () {
-                Navigator.pop(context);
-                _navigate(context, const AddLoanScreen());
-              },
-            ),
-            const SizedBox(height: 16),
-          ],
+              const SizedBox(height: 24),
+              ListTile(
+                leading: Icon(CupertinoIcons.creditcard_fill,
+                    color: semantic.warning),
+                title: Text("Credit Card",
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: semantic.text)),
+                subtitle: Text("Add a new card with balance",
+                    style: TextStyle(color: semantic.secondaryText)),
+                onTap: () {
+                  Navigator.pop(context);
+                  _navigate(context, const AddCreditCardScreen());
+                },
+              ),
+              ListTile(
+                leading:
+                    Icon(CupertinoIcons.person_2_fill, color: semantic.warning),
+                title: Text("Bank/Personal Loan",
+                    style: TextStyle(
+                        fontWeight: FontWeight.bold, color: semantic.text)),
+                subtitle: Text("Add a new loan or borrowing",
+                    style: TextStyle(color: semantic.secondaryText)),
+                onTap: () {
+                  Navigator.pop(context);
+                  _navigate(context, const AddLoanScreen());
+                },
+              ),
+              const SizedBox(height: 16),
+            ],
+          ),
         ),
       ),
     );

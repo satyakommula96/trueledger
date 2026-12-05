@@ -74,7 +74,7 @@ class _PaymentCalendarState extends ConsumerState<PaymentCalendar> {
     final lower = name.toLowerCase();
     if (lower.contains('netflix')) return SimpleIcons.netflix;
     if (lower.contains('prime') || lower.contains('amazon')) {
-      return SimpleIcons.primevideo;
+      return Icons.live_tv_rounded;
     }
     if (lower.contains('spotify')) return SimpleIcons.spotify;
     if (lower.contains('apple') || lower.contains('icloud')) {
@@ -83,9 +83,9 @@ class _PaymentCalendarState extends ConsumerState<PaymentCalendar> {
     if (lower.contains('youtube')) return SimpleIcons.youtube;
     if (lower.contains('google')) return SimpleIcons.google;
     if (lower.contains('playstation')) return SimpleIcons.playstation;
-    if (lower.contains('canva')) return SimpleIcons.canva;
+    if (lower.contains('canva')) return Icons.brush_rounded;
     if (lower.contains('openai') || lower.contains('chatgpt')) {
-      return SimpleIcons.openai;
+      return Icons.auto_awesome_rounded;
     }
     if (lower.contains('github')) return SimpleIcons.github;
     if (lower.contains('discord')) return SimpleIcons.discord;

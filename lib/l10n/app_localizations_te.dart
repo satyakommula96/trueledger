@@ -1296,17 +1296,17 @@ class AppLocalizationsTe extends AppLocalizations {
       'వినియోగదారు లాగ్‌లను అమ్మడం లేదా పంచుకోవడం జరగదు';
 
   @override
-  String get noExternalAi => 'NO DATA SENT TO EXTERNAL AI';
+  String get noExternalAi => 'బాహ్య AI కి ఎటువంటి డేటా పంపబడదు';
 
   @override
-  String get localProcessingOnly => 'Processing is 100% on-device';
+  String get localProcessingOnly => 'ప్రాసెసింగ్ 100% మీ పరికరంలోనే జరుగుతుంది';
 
   @override
-  String get desktopIsolation => 'DESKTOP ISOLATION';
+  String get desktopIsolation => 'డెస్క్‌టాప్ ఐసోలేషన్ (Desktop Isolation)';
 
   @override
   String get desktopIsolationDesc =>
-      'Data is stored in your private user profile only.';
+      'డేటా మీ ప్రైవేట్ యూజర్ ప్రొఫైల్‌లో మాత్రమే నిల్వ చేయబడుతుంది.';
 
   @override
   String get restoreDataTitle => 'డేటాను పునరుద్ధరించాలా?';

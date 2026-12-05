@@ -57,6 +57,12 @@ add_subdirectory("runner")
 
 # Generated plugin build rules, which manage building the plugins and adding
 # them to the application.
+# Visual Studio 2026 (MSVC 14.5x) turns the deprecated <experimental/coroutine>
+# header, still used by flutter_local_notifications_windows and
+# local_auth_windows, into a hard error (STL1011). Silence it for plugin
+# targets until those plugins move to C++20 <coroutine>.
+add_compile_definitions(_SILENCE_EXPERIMENTAL_COROUTINE_DEPRECATION_WARNINGS)
+
 include(flutter/generated_plugins.cmake)
 
 

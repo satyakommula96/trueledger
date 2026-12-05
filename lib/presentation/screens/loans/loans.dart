@@ -432,7 +432,7 @@ class _LoansScreenState extends ConsumerState<LoansScreen> {
     if (lower.contains('hdfc')) return SimpleIcons.hdfcbank;
     if (lower.contains('icici')) return SimpleIcons.icicibank;
     if (lower.contains('apple')) return SimpleIcons.apple;
-    if (lower.contains('amazon')) return SimpleIcons.amazon;
+    if (lower.contains('amazon')) return Icons.shopping_bag_rounded;
     if (lower.contains('paypal')) return SimpleIcons.paypal;
     return Icons.account_balance_rounded;
   }

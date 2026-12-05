@@ -362,7 +362,7 @@ class _CreditCardsScreenState extends ConsumerState<CreditCardsScreen> {
       return SimpleIcons.googlepay;
     }
     if (lower.contains('apple')) return SimpleIcons.apple;
-    if (lower.contains('amazon')) return SimpleIcons.amazon;
+    if (lower.contains('amazon')) return Icons.shopping_bag_rounded;
     if (lower.contains('paypal')) return SimpleIcons.paypal;
     if (lower.contains('stripe')) return SimpleIcons.stripe;
     if (lower.contains('wise')) return SimpleIcons.wise;

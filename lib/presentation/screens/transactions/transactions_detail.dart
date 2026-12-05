@@ -257,46 +257,51 @@ class _TransactionsDetailScreenState
           return AppleGlassCard(
             margin: const EdgeInsets.only(bottom: 12),
             padding: const EdgeInsets.all(16),
-            child: ListTile(
-              onTap: () async {
-                await Navigator.push(
-                  context,
-                  MaterialPageRoute(
-                      builder: (_) => EditEntryScreen(entry: item)),
-                );
-                _loadData();
-              },
-              contentPadding: EdgeInsets.zero,
-              leading: CategoryIcon(
-                type: item.type,
-                label: item.label,
-                semantic: semantic,
-              ),
-              title: Text(
-                item.label.toUpperCase(),
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 13,
-                  color: semantic.text,
-                  letterSpacing: 0.5,
+            // Transparent Material so the ListTile's ink splash paints above
+            // the card's background instead of being hidden behind it.
+            child: Material(
+              type: MaterialType.transparency,
+              child: ListTile(
+                onTap: () async {
+                  await Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => EditEntryScreen(entry: item)),
+                  );
+                  _loadData();
+                },
+                contentPadding: EdgeInsets.zero,
+                leading: CategoryIcon(
+                  type: item.type,
+                  label: item.label,
+                  semantic: semantic,
                 ),
-              ),
-              subtitle: Text(
-                DateFormat('dd MMM').format(item.date).toUpperCase(),
-                style: TextStyle(
-                  fontSize: 10,
-                  color: semantic.secondaryText,
-                  fontWeight: FontWeight.w600,
-                  letterSpacing: 1.0,
+                title: Text(
+                  item.label.toUpperCase(),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 13,
+                    color: semantic.text,
+                    letterSpacing: 0.5,
+                  ),
                 ),
-              ),
-              trailing: Text(
-                CurrencyFormatter.format(item.amount, isPrivate: isPrivate),
-                style: TextStyle(
-                  fontWeight: FontWeight.w700,
-                  fontSize: 16,
-                  color: isIncome ? semantic.income : semantic.text,
-                  letterSpacing: -0.5,
+                subtitle: Text(
+                  DateFormat('dd MMM').format(item.date).toUpperCase(),
+                  style: TextStyle(
+                    fontSize: 10,
+                    color: semantic.secondaryText,
+                    fontWeight: FontWeight.w600,
+                    letterSpacing: 1.0,
+                  ),
+                ),
+                trailing: Text(
+                  CurrencyFormatter.format(item.amount, isPrivate: isPrivate),
+                  style: TextStyle(
+                    fontWeight: FontWeight.w700,
+                    fontSize: 16,
+                    color: isIncome ? semantic.income : semantic.text,
+                    letterSpacing: -0.5,
+                  ),
                 ),
               ),
             ),
