@@ -179,7 +179,7 @@ class _AddCreditCardScreenState extends ConsumerState<AddCreditCardScreen> {
                   fontSize: 16,
                   color: semantic.text),
               filled: true,
-              fillColor: semantic.surfaceCombined.withValues(alpha: 0.5),
+              fillColor: semantic.surfaceCombined,
               contentPadding:
                   const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
               enabledBorder: OutlineInputBorder(

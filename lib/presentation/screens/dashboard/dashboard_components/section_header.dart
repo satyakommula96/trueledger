@@ -59,7 +59,7 @@ class SectionHeader extends StatelessWidget {
                   padding: const EdgeInsets.all(10),
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: semantic.divider, width: 1.5),
+                    border: Border.all(color: semantic.cardBorder),
                     color: semantic.surfaceCombined.withValues(alpha: 0.3),
                   ),
                   child: Icon(

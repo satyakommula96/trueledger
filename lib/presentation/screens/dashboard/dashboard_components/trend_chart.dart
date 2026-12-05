@@ -34,9 +34,9 @@ class TrendChart extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Column(
         children: [

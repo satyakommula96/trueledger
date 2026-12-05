@@ -19,11 +19,9 @@ class BudgetScreen extends ConsumerWidget {
 
     return analysisAsync.when(
       loading: () => Scaffold(
-        backgroundColor: semantic.surfaceCombined,
         body: Center(child: CircularProgressIndicator(color: semantic.primary)),
       ),
       error: (err, _) => Scaffold(
-        backgroundColor: semantic.surfaceCombined,
         body: Center(child: Text("Error: $err")),
       ),
       data: (data) {

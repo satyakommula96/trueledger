@@ -192,7 +192,7 @@ class _PaymentCalendarState extends ConsumerState<PaymentCalendar> {
         border: Border.all(
             color: _isHovered
                 ? widget.semantic.secondaryText.withValues(alpha: 0.5)
-                : widget.semantic.divider),
+                : widget.semantic.cardBorder),
         boxShadow: [
           if (_isHovered)
             BoxShadow(
@@ -444,7 +444,7 @@ class _PaymentCalendarState extends ConsumerState<PaymentCalendar> {
       margin: const EdgeInsets.fromLTRB(16, 0, 16, 16),
       padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
       decoration: BoxDecoration(
-        color: widget.semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: widget.semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Row(
