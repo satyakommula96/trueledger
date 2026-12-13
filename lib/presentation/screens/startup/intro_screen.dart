@@ -62,7 +62,6 @@ class _IntroScreenState extends ConsumerState<IntroScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
 
     return Scaffold(
-      backgroundColor: semantic.surfaceCombined,
       body: Stack(
         children: [
           // Decorative background elements

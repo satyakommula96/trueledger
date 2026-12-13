@@ -63,9 +63,9 @@ class SmartInsightsCard extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(10),
               decoration: BoxDecoration(
-                color: semantic.surfaceCombined.withValues(alpha: 0.5),
+                color: semantic.surfaceCombined,
                 borderRadius: BorderRadius.circular(14),
-                border: Border.all(color: semantic.divider, width: 1.5),
+                border: Border.all(color: semantic.cardBorder),
               ),
               child: Icon(CupertinoIcons.sparkles,
                   size: 20, color: semantic.primary),
@@ -177,9 +177,9 @@ class SmartInsightsCard extends ConsumerWidget {
       width: 280,
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,9 +280,9 @@ class ScoreCard extends StatelessWidget {
         width: 280,
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: semantic.surfaceCombined.withValues(alpha: 0.5),
+          color: semantic.surfaceCombined,
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: semantic.divider, width: 1.5),
+          border: Border.all(color: semantic.cardBorder),
         ),
         child: Row(
           children: [
@@ -409,9 +409,9 @@ class InsightItem extends ConsumerWidget {
         width: 280,
         padding: const EdgeInsets.all(24),
         decoration: BoxDecoration(
-          color: semantic.surfaceCombined.withValues(alpha: 0.5),
+          color: semantic.surfaceCombined,
           borderRadius: BorderRadius.circular(28),
-          border: Border.all(color: semantic.divider, width: 1.5),
+          border: Border.all(color: semantic.cardBorder),
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

@@ -294,7 +294,7 @@ class _AddLoanScreenState extends ConsumerState<AddLoanScreen> {
                 fontSize: 15,
                 color: semantic.secondaryText),
             filled: true,
-            fillColor: semantic.surfaceCombined.withValues(alpha: 0.5),
+            fillColor: semantic.surfaceCombined,
             contentPadding:
                 const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
             enabledBorder: OutlineInputBorder(

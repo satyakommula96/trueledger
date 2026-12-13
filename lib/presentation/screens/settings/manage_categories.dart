@@ -245,7 +245,7 @@ class _ManageCategoriesScreenState
                       fontSize: 14,
                       fontWeight: FontWeight.w600),
                   filled: true,
-                  fillColor: semantic.surfaceCombined.withValues(alpha: 0.5),
+                  fillColor: semantic.surfaceCombined,
                   contentPadding:
                       const EdgeInsets.symmetric(horizontal: 20, vertical: 18),
                   enabledBorder: OutlineInputBorder(
@@ -293,9 +293,9 @@ class _ManageCategoriesScreenState
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Row(
         children: [

@@ -1,8 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:cupertino_ui/cupertino_ui.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:trueledger/core/config/app_config.dart';
-import 'package:flutter_animate/flutter_animate.dart';
 import 'package:trueledger/core/theme/theme.dart';
 import 'dart:ui';
 
@@ -42,7 +40,6 @@ class AppleScaffold extends StatelessWidget {
     final colorScheme = Theme.of(context).colorScheme;
 
     return Scaffold(
-      backgroundColor: semantic.surfaceCombined,
       extendBodyBehindAppBar: extendBodyBehindAppBar,
       floatingActionButton: floatingActionButton,
       bottomNavigationBar: bottomNavigationBar,
@@ -64,12 +61,7 @@ class AppleScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-            )
-                .animate(
-                    onPlay: (c) => !AppConfig.isTest
-                        ? c.repeat(reverse: true)
-                        : c.forward())
-                .move(duration: 15.seconds, end: const Offset(-20, 20)),
+            ),
           ),
           Positioned(
             bottom: 100,
@@ -86,12 +78,7 @@ class AppleScaffold extends StatelessWidget {
                   ],
                 ),
               ),
-            )
-                .animate(
-                    onPlay: (c) => !AppConfig.isTest
-                        ? c.repeat(reverse: true)
-                        : c.forward())
-                .move(duration: 18.seconds, end: const Offset(30, -20)),
+            ),
           ),
 
           // Main Content
@@ -186,6 +173,9 @@ class AppleGlassCard extends StatelessWidget {
   final EdgeInsetsGeometry? margin;
   final Color? color;
   final Gradient? gradient;
+
+  /// Backdrop blur sigma. Only worth paying for when [color] is translucent
+  /// and something sits behind the card, so it is off by default.
   final double blur;
   final double borderRadius;
   final Border? border;
@@ -194,12 +184,12 @@ class AppleGlassCard extends StatelessWidget {
   const AppleGlassCard({
     super.key,
     required this.child,
-    this.padding = const EdgeInsets.all(24),
+    this.padding = const EdgeInsets.all(AppSpacing.lg),
     this.margin,
     this.color,
     this.gradient,
-    this.blur = 20,
-    this.borderRadius = 32,
+    this.blur = 0,
+    this.borderRadius = AppRadius.card,
     this.border,
     this.onTap,
   });
@@ -207,46 +197,60 @@ class AppleGlassCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final semantic = Theme.of(context).extension<AppColors>()!;
+    final radius = BorderRadius.circular(borderRadius);
 
-    return GestureDetector(
-      onTap: onTap != null
-          ? () {
-              Haptics.light();
-              onTap!();
-            }
-          : null,
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(borderRadius),
+    Widget surface = Container(
+      padding: padding,
+      decoration: BoxDecoration(
+        color: gradient == null ? (color ?? semantic.surfaceCombined) : null,
+        gradient: gradient,
+        borderRadius: radius,
+        border: border ??
+            Border.all(
+              color: (isDark ? Colors.white : Colors.black)
+                  .withValues(alpha: isDark ? 0.08 : 0.05),
+              width: 0.5,
+            ),
+      ),
+      child: child,
+    );
+
+    if (blur > 0) {
+      surface = ClipRRect(
+        borderRadius: radius,
         child: BackdropFilter(
           filter: ImageFilter.blur(sigmaX: blur, sigmaY: blur),
-          child: Container(
-            margin: margin,
-            padding: padding,
-            decoration: BoxDecoration(
-              color: gradient == null
-                  ? (color ??
-                      (isDark
-                          ? Colors.white.withValues(alpha: 0.05)
-                          : Colors.white.withValues(alpha: 0.7)))
-                  : null,
-              gradient: gradient,
-              borderRadius: BorderRadius.circular(borderRadius),
-              boxShadow: [
-                BoxShadow(
-                  color: Colors.black.withValues(alpha: isDark ? 0.2 : 0.05),
-                  blurRadius: 30,
-                  offset: const Offset(0, 15),
-                ),
-              ],
-              border: border ??
-                  Border.all(
-                    color: (isDark ? Colors.white : Colors.black)
-                        .withValues(alpha: isDark ? 0.3 : 0.25),
-                    width: 1.0,
-                  ),
-            ),
-            child: child,
+          child: surface,
+        ),
+      );
+    }
+
+    // The shadow lives outside any clip so it is actually visible, and the
+    // margin sits outside the shadow so cards in a list do not overlap it.
+    return Padding(
+      padding: margin ?? EdgeInsets.zero,
+      child: GestureDetector(
+        onTap: onTap != null
+            ? () {
+                Haptics.light();
+                onTap!();
+              }
+            : null,
+        child: DecoratedBox(
+          decoration: BoxDecoration(
+            borderRadius: radius,
+            boxShadow: isDark
+                ? const []
+                : [
+                    BoxShadow(
+                      color: Colors.black.withValues(alpha: 0.04),
+                      blurRadius: 16,
+                      offset: const Offset(0, 4),
+                    ),
+                  ],
           ),
+          child: surface,
         ),
       ),
     );

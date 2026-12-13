@@ -266,7 +266,7 @@ class _CreditCardsScreenState extends ConsumerState<CreditCardsScreen> {
         alignment: Alignment.center,
         padding: const EdgeInsets.symmetric(horizontal: 12),
         decoration: BoxDecoration(
-          color: semantic.surfaceCombined.withValues(alpha: 0.5),
+          color: semantic.surfaceCombined,
           border: Border.all(color: semantic.divider),
           borderRadius: BorderRadius.circular(12),
         ),
@@ -407,9 +407,9 @@ class _CreditCardsScreenState extends ConsumerState<CreditCardsScreen> {
         child: Container(
           clipBehavior: Clip.antiAlias,
           decoration: BoxDecoration(
-            color: semantic.surfaceCombined.withValues(alpha: 0.5),
+            color: semantic.surfaceCombined,
             borderRadius: BorderRadius.circular(32),
-            border: Border.all(color: semantic.divider, width: 1.5),
+            border: Border.all(color: semantic.cardBorder),
           ),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -697,9 +697,9 @@ class _CreditCardsScreenState extends ConsumerState<CreditCardsScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Column(
         children: [

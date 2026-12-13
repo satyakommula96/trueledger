@@ -22,7 +22,6 @@ class RetirementDashboard extends ConsumerWidget {
 
     return retirementAsync.when(
       loading: () => Scaffold(
-        backgroundColor: semantic.surfaceCombined,
         body: Center(child: CircularProgressIndicator(color: semantic.primary)),
       ),
       error: (err, stack) => Scaffold(body: Center(child: Text("Error: $err"))),
@@ -274,9 +273,9 @@ class RetirementDashboard extends ConsumerWidget {
       margin: const EdgeInsets.only(bottom: 16),
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Row(
         children: [
@@ -345,7 +344,7 @@ class RetirementDashboard extends ConsumerWidget {
       decoration: BoxDecoration(
         color: semantic.surfaceCombined.withValues(alpha: 0.3),
         borderRadius: BorderRadius.circular(32),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Column(
         children: [

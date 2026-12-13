@@ -358,7 +358,7 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: semantic.divider, width: 1),
       ),
@@ -439,7 +439,7 @@ class _GoalsScreenState extends ConsumerState<GoalsScreen> {
         child: Container(
           padding: const EdgeInsets.all(24),
           decoration: BoxDecoration(
-            color: semantic.surfaceCombined.withValues(alpha: 0.5),
+            color: semantic.surfaceCombined,
             borderRadius: BorderRadius.circular(28),
             border: Border.all(
               color: isCompleted

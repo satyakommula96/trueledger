@@ -59,7 +59,6 @@ class _EditEntryScreenState extends ConsumerState<EditEntryScreen> {
     final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
-      backgroundColor: semantic.surfaceCombined,
       appBar: AppBar(
         title: Text(l10n.editTypeEntry(
             _getTypeLabel(widget.entry.type, l10n).toUpperCase())),
@@ -107,8 +106,7 @@ class _EditEntryScreenState extends ConsumerState<EditEntryScreen> {
                             fontWeight: FontWeight.w900, color: semantic.text),
                         decoration: InputDecoration(
                             filled: true,
-                            fillColor:
-                                semantic.surfaceCombined.withValues(alpha: 0.5),
+                            fillColor: semantic.surfaceCombined,
                             border: OutlineInputBorder(
                               borderRadius: BorderRadius.circular(20),
                               borderSide: BorderSide(color: semantic.divider),
@@ -252,7 +250,7 @@ class _EditEntryScreenState extends ConsumerState<EditEntryScreen> {
       width: double.infinity,
       padding: const EdgeInsets.all(32),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         border: Border(bottom: BorderSide(color: semantic.divider)),
       ),
       child: Column(

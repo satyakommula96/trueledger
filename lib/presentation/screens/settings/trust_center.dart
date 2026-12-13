@@ -99,9 +99,9 @@ class TrustCenterScreen extends ConsumerWidget {
             Container(
               padding: const EdgeInsets.all(24),
               decoration: BoxDecoration(
-                color: semantic.surfaceCombined.withValues(alpha: 0.5),
+                color: semantic.surfaceCombined,
                 borderRadius: BorderRadius.circular(28),
-                border: Border.all(color: semantic.divider, width: 1.5),
+                border: Border.all(color: semantic.cardBorder),
               ),
               child: Column(
                 children: [
@@ -339,9 +339,9 @@ class TrustCenterScreen extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -387,9 +387,9 @@ class TrustCenterScreen extends ConsumerWidget {
     return Container(
       padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(28),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Column(
         children: nevers
@@ -434,9 +434,9 @@ class TrustCenterScreen extends ConsumerWidget {
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
         decoration: BoxDecoration(
-          color: semantic.surfaceCombined.withValues(alpha: 0.5),
+          color: semantic.surfaceCombined,
           borderRadius: BorderRadius.circular(24),
-          border: Border.all(color: semantic.divider, width: 1.5),
+          border: Border.all(color: semantic.cardBorder),
         ),
         child: Row(
           children: [
@@ -604,9 +604,9 @@ class _StatCard extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
       decoration: BoxDecoration(
-        color: semantic.surfaceCombined.withValues(alpha: 0.5),
+        color: semantic.surfaceCombined,
         borderRadius: BorderRadius.circular(24),
-        border: Border.all(color: semantic.divider, width: 1.5),
+        border: Border.all(color: semantic.cardBorder),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

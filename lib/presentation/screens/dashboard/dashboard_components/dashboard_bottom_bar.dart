@@ -42,9 +42,7 @@ class DashboardBottomBar extends StatelessWidget {
                 decoration: BoxDecoration(
                   color: semantic.surfaceCombined.withValues(alpha: 0.7),
                   borderRadius: BorderRadius.circular(28),
-                  border: Border.all(
-                      color: semantic.divider.withValues(alpha: 0.5),
-                      width: 1.0),
+                  border: Border.all(color: semantic.cardBorder),
                 ),
                 child: Row(
                   children: [

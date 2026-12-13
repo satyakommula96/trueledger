@@ -110,9 +110,7 @@ class MonthDetailHeader extends StatelessWidget {
         curve: Curves.easeOutQuart,
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
         decoration: BoxDecoration(
-          color: isSelected
-              ? color
-              : semantic.surfaceCombined.withValues(alpha: 0.5),
+          color: isSelected ? color : semantic.surfaceCombined,
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
             color: isSelected ? Colors.transparent : semantic.divider,

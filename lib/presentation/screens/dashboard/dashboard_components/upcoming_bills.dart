@@ -49,9 +49,9 @@ class UpcomingBills extends StatelessWidget {
                 width: 160,
                 padding: const EdgeInsets.all(20),
                 decoration: BoxDecoration(
-                  color: semantic.surfaceCombined.withValues(alpha: 0.5),
+                  color: semantic.surfaceCombined,
                   borderRadius: BorderRadius.circular(24),
-                  border: Border.all(color: semantic.divider, width: 1.5),
+                  border: Border.all(color: semantic.cardBorder),
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,

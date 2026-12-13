@@ -105,7 +105,6 @@ class _AddExpenseState extends ConsumerState<AddExpense> {
     final categoriesAsync = ref.watch(categoriesProvider(type));
 
     return Scaffold(
-      backgroundColor: semantic.surfaceCombined,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         title: Text(
@@ -472,7 +471,7 @@ class _AddExpenseState extends ConsumerState<AddExpense> {
                   decoration: InputDecoration(
                     hintText: l10n.optionalDetailsHint,
                     filled: true,
-                    fillColor: semantic.surfaceCombined.withValues(alpha: 0.5),
+                    fillColor: semantic.surfaceCombined,
                     border: OutlineInputBorder(
                         borderRadius: BorderRadius.circular(16),
                         borderSide: BorderSide(color: semantic.divider)),

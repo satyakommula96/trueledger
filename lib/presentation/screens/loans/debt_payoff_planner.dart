@@ -165,9 +165,9 @@ class _DebtPayoffPlannerScreenState
         Container(
           padding: const EdgeInsets.all(20),
           decoration: BoxDecoration(
-            color: semantic.surfaceCombined.withValues(alpha: 0.5),
+            color: semantic.surfaceCombined,
             borderRadius: BorderRadius.circular(24),
-            border: Border.all(color: semantic.divider),
+            border: Border.all(color: semantic.cardBorder),
           ),
           child: Column(
             children: [
