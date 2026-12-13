@@ -317,7 +317,7 @@ jobs:
           packageName: com.satyakommula.TrueLedger
           releaseFiles: dist/app-release.aab
           releaseName: ${{ github.ref_name }}
-          track: ${{ vars.PLAY_TRACK || 'internal' }}
+          tracks: ${{ vars.PLAY_TRACK || 'internal' }}
           status: ${{ vars.PLAY_RELEASE_STATUS || 'completed' }}
           userFraction: ${{ vars.PLAY_USER_FRACTION }}
           whatsNewDirectory: whatsnew
